@@ -1731,6 +1731,10 @@ package SPL_dist1_fla
          {
             return "Toni";
          }
+         if(param1 == 33)
+         {
+            return "Kane";
+         }
          var _loc2_:int = param1 - teamList.length - 1;
          if(_loc2_ >= 0 && _loc2_ < specialsHeadList.length)
          {

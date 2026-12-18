@@ -61,6 +61,12 @@ if errorlevel 1 (
   echo Failed to patch SWF XML for Toni.
   exit /b 1
 )
+echo Injecting custom head Kane (frame 33)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\905.png" 33
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Kane.
+  exit /b 1
+)
 %JAVA% -jar "%FFDEC%" -xml2swf "%WORK_XML%" "%WORK%"
 if errorlevel 1 (
   echo Failed to import SWF XML after custom head patch.

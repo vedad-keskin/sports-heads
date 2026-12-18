@@ -2,6 +2,8 @@
 
 Use this document to create new playable footballer caricatures for this Sports Heads project. Match the final approved Ribery and Toni sprites below, using a supplied player photo for likeness. Research additional pictures and a suitable shirt color when needed. Produce one review preview first, then add the approved player to the next unused character slot when I ask you to implement it.
 
+**Required order for every new player: create the final native preview, show it, and stop for approval. Only after the user approves that version and authorizes adding it may implementation begin.** A player's name, photo, or initial request to add a player does not bypass preview approval. "Looks good, add it" authorizes installation; "change the nose" authorizes another preview revision only.
+
 This brief captures the preferences established while refining Ribery and Toni. The final native PNGs are the visual authority; earlier, more detailed experiments in output folders are not style targets.
 
 ## How to hand this to an assistant
@@ -12,7 +14,7 @@ Creating a preview only needs these references and the player picture. Installin
 
 Suggested request:
 
-> Follow the Sports Heads Player Creation Brief and its golden examples. Create a caricature of [player name] from my photo in the next unused slot. You may research more photos and infer a suitable shirt color from the player's club and the photo's era if I do not supply one. Show one true 50x50 preview before changing the game. Preserve all existing players and the current two-player defaults.
+> Follow the Sports Heads Player Creation Brief and its golden examples. Create a preview of [player name] from my photo. You may research more photos and infer a suitable shirt color from the player's club and the photo's era if I do not supply one. Show the actual 50x50 PNG and a crisp enlargement of that same PNG, then stop and wait for my approval. After I approve and ask you to add it, implement that exact sprite in the next unused slot. Preserve all existing players and the current two-player defaults.
 
 Ask for the player's identity only if the photo and available context are insufficient. Do not repeatedly ask permission for ordinary research, generation or requested preview edits. If the examples are missing, retrieve the actual installed sprites from the repository; do not substitute an older draft from memory.
 
@@ -86,23 +88,31 @@ These are examples of how to simplify a person, not a requirement to give every 
 
 1. Inspect the current repository, installed player PNGs, selection logic and this brief before planning changes. Use current files as authoritative; do not assume old chat paths or slot numbers are still current.
 2. Create one candidate unless I ask for alternatives. Use the image-generation/editing tool for the artwork and existing native export utilities for actual dimensions and palette control. Do not add a new dependency or generator framework for this.
-3. Save the native transparent PNG, a crisp nearest-neighbor enlargement and short notes containing the exact generation prompt, source links and palette count. Show actual-size and enlarged comparisons when helpful.
-4. Default to review only. Do not install preview art until I explicitly ask to implement it. A request such as "looks good, only change the nose" is still a local review revision.
+3. Complete cropping, native-size export, palette limiting and outline adjustments before requesting approval. Save the native transparent PNG, a crisp nearest-neighbor enlargement and short notes containing the exact generation prompt, source links and palette count. Show the actual-size PNG and its enlargement with clear labels: "50x50 game asset" and "same asset enlarged for review". Both must show the exact pixels proposed for installation. If the image-generation tool also displays its larger source automatically, label it as a generated draft, not the final game preview.
+4. Stop after presenting the preview. Do not change installed images, injection/build scripts, selector code or the playable SWF until I approve the chosen native version and ask to implement it. A request such as "looks good, only change the nose" is still a local review revision.
 5. For local edits, use the latest explicitly chosen version. Change only the named region and preserve all other pixels, including the current nose, smile or eyes if they were not part of the request. Generative edits may redraw unwanted areas; keep the approved native sprite and transfer only the intended change rather than accepting the whole redraw.
 6. For "a few pixels" with no direction, clarify the feature/direction if necessary. When a reasonable preview adjustment is possible, state the proposed offset. If I then say "one pixel right," apply it relative to the latest preview, not the installed or first version.
 7. Do not silently replace a selected earlier version with a newer rejected one. Keep drafts separate and clearly identify the current approved source.
 
+## Which picture is used in the game?
+
+- **Generated source / concept:** the image-generation tool may return a large picture that looks pixelated. It is a working draft. Converting it to a real 50x50 sprite can change details, proportions, colors and edges, so approval must be based on the converted native preview.
+- **Native PNG and enlarged review preview:** the transparent 50x50 PNG is the game asset. Its nearest-neighbor enlargement repeats those same pixels for inspection; a pale preview background is not part of the transparent asset. Install the exact approved native PNG without another redraw, resize or palette conversion after approval.
+- **Rendered game frame:** an image exported from the rebuilt SWF verifies the installed result. It can have different canvas margins, enlargement and a different transparency display/background. Once aligned at the same scale, the visible sprite must match the approved native pixels. It is not a separate alternate design.
+
+If the user prefers the larger generated concept, revise the native sprite toward that appearance and present another native preview for approval before replacing the installed art. Do not silently choose between visually different versions.
+
 ## Adding the approved player to the next slot
 
-Current snapshot: Ribery is head frame 31, bitmap 901 and shape 903; Toni is frame 32, bitmap 902 and shape 904. Both use sprite 316, Heads_46. Frame 30 is Bear; frame 29 is intentionally skipped by the picker.
+Current snapshot: Ribery is head frame 31, bitmap 901 and shape 903; Toni is frame 32, bitmap 902 and shape 904; Kane is frame 33, bitmap 905 and shape 906. All use sprite 316, Heads_46. Frame 30 is Bear; frame 29 is intentionally skipped by the picker.
 
-The next additional head is currently **frame 33**. Recheck the live sprite and picker before using that number. Select fresh, unused SWF character IDs for the new bitmap and shape by inspecting the exported definitions; bitmap IDs, shape IDs and frame numbers are different things and share no automatic allocation rule.
+The next additional head is currently **frame 34**. Recheck the live sprite and picker before using that number. Select fresh, unused SWF character IDs for the new bitmap and shape by inspecting the exported definitions; bitmap IDs, shape IDs and frame numbers are different things and share no automatic allocation rule.
 
-The current injector explicitly supports only frames 31 and 32. Frame 33 is not implemented merely by passing 33 on its command line. Extend the existing paths when the next player is approved; do not build a speculative character system in advance.
+The current injector explicitly supports only frames 31, 32 and 33. Frame 34 is not implemented merely by passing 34 on its command line. Extend the existing paths when the next player is approved; do not build a speculative character system in advance.
 
-After I ask to implement:
+After I approve the native preview and ask to implement:
 
-1. Save the approved native PNG under decompiled/images with its chosen unused bitmap ID. Preserve every current player and slot. Append the new frame; do not replace a player unless adding is genuinely impossible and I choose the replacement.
+1. Copy the exact approved native PNG under decompiled/images with its chosen unused bitmap ID, and record which preview file was approved. Do not regenerate or re-export a different version during installation. Preserve every current player and slot. Append the new frame; do not replace a player unless adding is genuinely impossible and I choose the replacement.
 2. Extend scripts/inject-custom-head.js for the new bitmap/shape, previous-frame anchor and frame count. It currently clones shape 263, whose fill uses bitmap 262, on the shared 50x50 registration rectangle with local origin about (-25.15, -26.15). Preserve this registration and avoid clipping.
 3. Add its injection call to scripts/build-60fps.bat in frame order. Check each operation's result.
 4. In decompiled/scripts/SPL_dist1_fla/ChoosePlayer2P_75.as, extend the head constants, normalization, previous/next cycle and headLimit. Both players must reach the new head in both directions, including wraparound. Continue skipping 29.
@@ -110,7 +120,7 @@ After I ask to implement:
 6. Preserve two-player defaults: tpskin1 = 31 is Ribery on the left; tpskin2 = 32 is Toni on the right. Both startup and TpbtnClicked set these defaults. The selection arrows must still allow other players.
 7. Preserve the explicit Bear frame 30 in the two single-player upgrade paths. Do not use YourHead.totalFrames there: another added head would make that point at the wrong character.
 8. Existing custom heads use the two-player picker. The single-player league/team list is separate. Do not invent a new league club or change league scheduling just to append a two-player character.
-9. Update scripts/check-custom-heads.js for the new allowed frame and selector cycle; its current invalid-frame test rejects 33. Retain reinjection/idempotence checks and the current left/right defaults.
+9. Update scripts/check-custom-heads.js for the new allowed frame and selector cycle; its current invalid-frame test rejects 34. Retain reinjection/idempotence checks and the current left/right defaults.
 10. Rebuild using scripts/build-60fps.bat. For a bitmap-only update to an existing head, FFDec's image replacement can update the current SWF, but the source PNG must also be saved so later full builds retain the change.
 
 ## Verification before saying it is done

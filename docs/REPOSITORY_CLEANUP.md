@@ -17,7 +17,7 @@ so existing ignore rules could not hide them.
   current playable build and artwork history. This does not shrink old commits.
 - Keep `decompiled/`, the player creation guide, approved `docs/player-reference/`
   images, patch notes and the complete bundled FFDec distribution. The installed
-  custom-player sources are `decompiled/images/901.png` and `902.png`.
+  custom-player sources are `decompiled/images/901.png`, `902.png` and `905.png`.
 
 ## Follow-up work, in priority order
 

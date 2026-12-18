@@ -61,6 +61,8 @@ package SPL_dist1_fla
       
       public static const TONI_HEAD_FRAME:int = 32;
 
+      public static const KANE_HEAD_FRAME:int = 33;
+
       public function ChoosePlayer2P_75()
       {
          super();
@@ -107,7 +109,7 @@ package SPL_dist1_fla
       
       public function normalizeHeadSkin(param1:int) : int
       {
-         if(param1 == BEAR_HEAD_FRAME || param1 == RIBERY_HEAD_FRAME || param1 == TONI_HEAD_FRAME)
+         if(param1 == BEAR_HEAD_FRAME || param1 == RIBERY_HEAD_FRAME || param1 == TONI_HEAD_FRAME || param1 == KANE_HEAD_FRAME)
          {
             return param1;
          }
@@ -125,6 +127,10 @@ package SPL_dist1_fla
       public function prevHeadSkin(param1:int) : int
       {
          param1 = normalizeHeadSkin(param1);
+         if(param1 == KANE_HEAD_FRAME)
+         {
+            return TONI_HEAD_FRAME;
+         }
          if(param1 == TONI_HEAD_FRAME)
          {
             return RIBERY_HEAD_FRAME;
@@ -139,7 +145,7 @@ package SPL_dist1_fla
          }
          if(param1 <= 1)
          {
-            return TONI_HEAD_FRAME;
+            return KANE_HEAD_FRAME;
          }
          return param1 - 1;
       }
@@ -160,6 +166,10 @@ package SPL_dist1_fla
             return TONI_HEAD_FRAME;
          }
          if(param1 == TONI_HEAD_FRAME)
+         {
+            return KANE_HEAD_FRAME;
+         }
+         if(param1 == KANE_HEAD_FRAME)
          {
             return 1;
          }
@@ -212,7 +222,7 @@ package SPL_dist1_fla
          tpGtBut.addEventListener(MouseEvent.MOUSE_UP,tpGtButHit);
          specialsBut.addEventListener(MouseEvent.MOUSE_UP,specialsButHit);
          MovieClip(root).SPECIAL_HEADS = true;
-         headLimit = TONI_HEAD_FRAME;
+         headLimit = KANE_HEAD_FRAME;
          specialText.text = String("** CLASSIC PLAYERS UNLOCKED **");
          Update();
       }

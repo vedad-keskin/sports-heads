@@ -4,15 +4,15 @@
  *
  * Usage:
  *   node inject-custom-head.js <work.xml> <assets/images dir> [pngPath] [frameNum]
- *   Inject frame 31 (Ribery) before frame 32 (Toni).
+ *   Inject frames in order: 31 (Ribery), 32 (Toni), 33 (Kane).
  */
 const fs = require("fs");
 const path = require("path");
 
 const DEFAULT_FRAME = 31;
 const FRAME_NUM = Number(process.argv[5] || DEFAULT_FRAME);
-const BITMAP_ID = FRAME_NUM === 32 ? 902 : 901;
-const SHAPE_ID = FRAME_NUM === 32 ? 904 : 903;
+const BITMAP_ID = FRAME_NUM === 33 ? 905 : FRAME_NUM === 32 ? 902 : 901;
+const SHAPE_ID = FRAME_NUM === 33 ? 906 : FRAME_NUM === 32 ? 904 : 903;
 const DEFAULT_PNG = path.join(__dirname, "..", "decompiled", "images", `${BITMAP_ID}.png`);
 const TEMPLATE_SHAPE_ID = 263;
 const SPRITE316_MARKER =
@@ -72,7 +72,7 @@ function patchSprite316(xml, frameNum) {
         <item type="ShowFrameTag" forceWriteAsLong="false"/>`;
 
   const anchor = new RegExp(
-    String.raw`(<item type="PlaceObject2Tag" characterId="${frameNum === 32 ? 903 : 315}" depth="1"[\s\S]*?<item type="ShowFrameTag" forceWriteAsLong="false"/>)(\s*</subTags>\s*</item>\s*<item type="PlaceObject2Tag" characterId="316")`
+    String.raw`(<item type="PlaceObject2Tag" characterId="${frameNum === 33 ? 904 : frameNum === 32 ? 903 : 315}" depth="1"[\s\S]*?<item type="ShowFrameTag" forceWriteAsLong="false"/>)(\s*</subTags>\s*</item>\s*<item type="PlaceObject2Tag" characterId="316")`
   );
   if (!anchor.test(xml)) {
     throw new Error("Could not find sprite 316 frame anchor for custom head");
@@ -100,8 +100,8 @@ function main() {
     process.exit(1);
   }
 
-  if (frameNum !== 31 && frameNum !== 32) {
-    throw new Error(`Only frames 31 (Ribery) and 32 (Toni) are supported (got ${frameNum})`);
+  if (frameNum !== 31 && frameNum !== 32 && frameNum !== 33) {
+    throw new Error(`Only frames 31 (Ribery), 32 (Toni) and 33 (Kane) are supported (got ${frameNum})`);
   }
 
   const pngFile = path.basename(pngPath);
