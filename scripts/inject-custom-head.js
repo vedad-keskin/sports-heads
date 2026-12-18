@@ -4,17 +4,19 @@
  *
  * Usage:
  *   node inject-custom-head.js <work.xml> <assets/images dir> [pngPath] [frameNum]
+ *   Inject frame 31 (Ribery) before frame 32 (Luca Toni).
  */
 const fs = require("fs");
 const path = require("path");
 
-const DEFAULT_PNG = path.join(__dirname, "..", "decompiled", "images", "901.png");
 const DEFAULT_FRAME = 31;
-const BITMAP_ID = 901;
-const SHAPE_ID = 903;
+const FRAME_NUM = Number(process.argv[5] || DEFAULT_FRAME);
+const BITMAP_ID = FRAME_NUM === 32 ? 902 : 901;
+const SHAPE_ID = FRAME_NUM === 32 ? 904 : 903;
+const DEFAULT_PNG = path.join(__dirname, "..", "decompiled", "images", `${BITMAP_ID}.png`);
 const TEMPLATE_SHAPE_ID = 263;
 const SPRITE316_MARKER =
-  '<item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="30" hasEndTag="true" spriteId="316">';
+  `<item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="${FRAME_NUM - 1}" hasEndTag="true" spriteId="316">`;
 
 function extractShapeBlock(xml, shapeId) {
   const re = new RegExp(
@@ -57,7 +59,7 @@ function patchSprite316(xml, frameNum) {
   }
 
   xml = xml.replace(
-    /frameCount="30" hasEndTag="true" spriteId="316"/,
+    `frameCount="${frameNum - 1}" hasEndTag="true" spriteId="316"`,
     `frameCount="${frameNum}" hasEndTag="true" spriteId="316"`
   );
 
@@ -69,8 +71,9 @@ function patchSprite316(xml, frameNum) {
         <item type="PlaceObject2Tag" characterId="${SHAPE_ID}" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="false" placeFlagHasName="false" placeFlagHasRatio="false" placeFlagMove="true"/>
         <item type="ShowFrameTag" forceWriteAsLong="false"/>`;
 
-  const anchor =
-    /(<item type="PlaceObject2Tag" characterId="315" depth="1"[\s\S]*?<item type="ShowFrameTag" forceWriteAsLong="false"\/>)(\s*<\/subTags>\s*<\/item>\s*<item type="PlaceObject2Tag" characterId="316")/;
+  const anchor = new RegExp(
+    String.raw`(<item type="PlaceObject2Tag" characterId="${frameNum === 32 ? 903 : 315}" depth="1"[\s\S]*?<item type="ShowFrameTag" forceWriteAsLong="false"/>)(\s*</subTags>\s*</item>\s*<item type="PlaceObject2Tag" characterId="316")`
+  );
   if (!anchor.test(xml)) {
     throw new Error("Could not find sprite 316 frame anchor for custom head");
   }
@@ -88,7 +91,7 @@ function main() {
   const xmlPath = process.argv[2];
   const imagesDir = process.argv[3];
   const pngPath = process.argv[4] || DEFAULT_PNG;
-  const frameNum = Number(process.argv[5] || DEFAULT_FRAME);
+  const frameNum = FRAME_NUM;
 
   if (!xmlPath || !imagesDir) {
     console.error(
@@ -97,8 +100,8 @@ function main() {
     process.exit(1);
   }
 
-  if (frameNum !== 31) {
-    throw new Error(`Only frame 31 is supported currently (got ${frameNum})`);
+  if (frameNum !== 31 && frameNum !== 32) {
+    throw new Error(`Only frames 31 (Ribery) and 32 (Toni) are supported (got ${frameNum})`);
   }
 
   const pngFile = path.basename(pngPath);

@@ -60,7 +60,9 @@ sports-heads/
 | [001](patches/001-pu-timer-fixes.md) | Power-up timer bugs |
 | [002](patches/002-60fps-timing.md) | 60 FPS timing, physics, movement scaling |
 | [003](patches/003-right-goal-2p-defaults.md) | Right goal + 2P defaults |
-| Custom head | Ribery head injection in 60fps build |
+| Custom heads | Ribery (31) and Luca Toni (32), selectable for both players in 2P mode |
+
+Custom head assets: `decompiled/images/901.png` (Ribery) and `902.png` (Luca Toni), both 50×50 PNGs. Rebuild after changing either image. Run `node scripts/check-custom-heads.js` to check injection and selection wraparound.
 
 ## Decompile / re-export
 

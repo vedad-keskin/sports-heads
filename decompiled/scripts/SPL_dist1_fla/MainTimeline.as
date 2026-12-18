@@ -1618,7 +1618,7 @@ package SPL_dist1_fla
             YourHead.gotoAndStop(faceNum);
             if(upgradeList[0][6] > 0)
             {
-               YourHead.gotoAndStop(YourHead.totalFrames);
+               YourHead.gotoAndStop(30);
             }
          }
          else
@@ -1726,6 +1726,10 @@ package SPL_dist1_fla
          if(param1 == 31)
          {
             return "Ribery";
+         }
+         if(param1 == 32)
+         {
+            return "Luca Toni";
          }
          var _loc2_:int = param1 - teamList.length - 1;
          if(_loc2_ >= 0 && _loc2_ < specialsHeadList.length)
@@ -2869,7 +2873,7 @@ package SPL_dist1_fla
             YourHead.gotoAndStop(faceNum);
             if(upgradeList[0][6] > 0)
             {
-               YourHead.gotoAndStop(YourHead.totalFrames);
+               YourHead.gotoAndStop(30);
             }
          }
          else
