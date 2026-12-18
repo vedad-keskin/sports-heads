@@ -63,6 +63,18 @@ package SPL_dist1_fla
 
       public static const KANE_HEAD_FRAME:int = 33;
 
+      public static const HAALAND_HEAD_FRAME:int = 34;
+
+      public static const YAMAL_HEAD_FRAME:int = 35;
+
+      public static const MBAPPE_HEAD_FRAME:int = 36;
+
+      public static const SALAH_HEAD_FRAME:int = 37;
+
+      public static const RONALDO_HEAD_FRAME:int = 38;
+
+      public static const MESSI_HEAD_FRAME:int = 39;
+
       public function ChoosePlayer2P_75()
       {
          super();
@@ -109,7 +121,7 @@ package SPL_dist1_fla
       
       public function normalizeHeadSkin(param1:int) : int
       {
-         if(param1 == BEAR_HEAD_FRAME || param1 == RIBERY_HEAD_FRAME || param1 == TONI_HEAD_FRAME || param1 == KANE_HEAD_FRAME)
+         if(param1 == BEAR_HEAD_FRAME || param1 == RIBERY_HEAD_FRAME || param1 == TONI_HEAD_FRAME || param1 == KANE_HEAD_FRAME || param1 == HAALAND_HEAD_FRAME || param1 == YAMAL_HEAD_FRAME || param1 == MBAPPE_HEAD_FRAME || param1 == SALAH_HEAD_FRAME || param1 == RONALDO_HEAD_FRAME || param1 == MESSI_HEAD_FRAME)
          {
             return param1;
          }
@@ -127,6 +139,30 @@ package SPL_dist1_fla
       public function prevHeadSkin(param1:int) : int
       {
          param1 = normalizeHeadSkin(param1);
+         if(param1 == MESSI_HEAD_FRAME)
+         {
+            return RONALDO_HEAD_FRAME;
+         }
+         if(param1 == RONALDO_HEAD_FRAME)
+         {
+            return SALAH_HEAD_FRAME;
+         }
+         if(param1 == SALAH_HEAD_FRAME)
+         {
+            return MBAPPE_HEAD_FRAME;
+         }
+         if(param1 == MBAPPE_HEAD_FRAME)
+         {
+            return YAMAL_HEAD_FRAME;
+         }
+         if(param1 == YAMAL_HEAD_FRAME)
+         {
+            return HAALAND_HEAD_FRAME;
+         }
+         if(param1 == HAALAND_HEAD_FRAME)
+         {
+            return KANE_HEAD_FRAME;
+         }
          if(param1 == KANE_HEAD_FRAME)
          {
             return TONI_HEAD_FRAME;
@@ -145,7 +181,7 @@ package SPL_dist1_fla
          }
          if(param1 <= 1)
          {
-            return KANE_HEAD_FRAME;
+            return MESSI_HEAD_FRAME;
          }
          return param1 - 1;
       }
@@ -170,6 +206,30 @@ package SPL_dist1_fla
             return KANE_HEAD_FRAME;
          }
          if(param1 == KANE_HEAD_FRAME)
+         {
+            return HAALAND_HEAD_FRAME;
+         }
+         if(param1 == HAALAND_HEAD_FRAME)
+         {
+            return YAMAL_HEAD_FRAME;
+         }
+         if(param1 == YAMAL_HEAD_FRAME)
+         {
+            return MBAPPE_HEAD_FRAME;
+         }
+         if(param1 == MBAPPE_HEAD_FRAME)
+         {
+            return SALAH_HEAD_FRAME;
+         }
+         if(param1 == SALAH_HEAD_FRAME)
+         {
+            return RONALDO_HEAD_FRAME;
+         }
+         if(param1 == RONALDO_HEAD_FRAME)
+         {
+            return MESSI_HEAD_FRAME;
+         }
+         if(param1 == MESSI_HEAD_FRAME)
          {
             return 1;
          }
@@ -222,7 +282,7 @@ package SPL_dist1_fla
          tpGtBut.addEventListener(MouseEvent.MOUSE_UP,tpGtButHit);
          specialsBut.addEventListener(MouseEvent.MOUSE_UP,specialsButHit);
          MovieClip(root).SPECIAL_HEADS = true;
-         headLimit = KANE_HEAD_FRAME;
+         headLimit = MESSI_HEAD_FRAME;
          specialText.text = String("** CLASSIC PLAYERS UNLOCKED **");
          Update();
       }

@@ -71,9 +71,9 @@ Run `node scripts/check-repository-hygiene.js` to check these boundaries. See th
 | [001](patches/001-pu-timer-fixes.md) | Power-up timer bugs |
 | [002](patches/002-60fps-timing.md) | 60 FPS timing, physics, movement scaling |
 | [003](patches/003-right-goal-2p-defaults.md) | Right goal + 2P defaults |
-| Custom heads | Ribery (31), Toni (32) and Kane (33), selectable for both players in 2P mode |
+| Custom heads | Ribery (31), Toni (32), Kane (33), Haaland (34), Yamal (35), Mbappe (36), Salah (37), Ronaldo (38) and Messi (39), selectable for both players in 2P mode |
 
-Custom head assets: `decompiled/images/901.png` (Ribery), `902.png` (Toni) and `905.png` (Kane), all 50×50 PNGs. Rebuild after changing an image. Run `node scripts/check-custom-heads.js` to check injection and selection wraparound.
+Custom head assets: `decompiled/images/901.png` (Ribery), `902.png` (Toni), `905.png` (Kane), `907.png` (Haaland), `909.png` (Yamal), `911.png` (Mbappe), `913.png` (Salah), `915.png` (Ronaldo, white shirt) and `917.png` (Messi, pink shirt), all 50×50 PNGs. Rebuild after changing an image. Run `node scripts/check-custom-heads.js` to check injection and selection wraparound.
 
 Two-player games default to Ribery on the left and Toni on the right; the selection arrows can still change either character.
 

@@ -67,6 +67,42 @@ if errorlevel 1 (
   echo Failed to patch SWF XML for Kane.
   exit /b 1
 )
+echo Injecting custom head Haaland (frame 34)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\907.png" 34
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Haaland.
+  exit /b 1
+)
+echo Injecting custom head Yamal (frame 35)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\909.png" 35
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Yamal.
+  exit /b 1
+)
+echo Injecting custom head Mbappe (frame 36)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\911.png" 36
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Mbappe.
+  exit /b 1
+)
+echo Injecting custom head Salah (frame 37)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\913.png" 37
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Salah.
+  exit /b 1
+)
+echo Injecting custom head Ronaldo (frame 38)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\915.png" 38
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Ronaldo.
+  exit /b 1
+)
+echo Injecting custom head Messi (frame 39)...
+node "%ROOT%\scripts\inject-custom-head.js" "%WORK_XML%" "%WORK_ASSETS%" "%ROOT%\decompiled\images\917.png" 39
+if errorlevel 1 (
+  echo Failed to patch SWF XML for Messi.
+  exit /b 1
+)
 %JAVA% -jar "%FFDEC%" -xml2swf "%WORK_XML%" "%WORK%"
 if errorlevel 1 (
   echo Failed to import SWF XML after custom head patch.

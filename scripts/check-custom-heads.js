@@ -22,26 +22,26 @@ fs.writeFileSync(xmlPath, `
 `);
 function inject(frame) {
   return spawnSync(process.execPath, [path.join(__dirname, 'inject-custom-head.js'), xmlPath,
-    path.join(work, 'game_assets', 'images'), path.join(root, 'decompiled', 'images', frame === 33 ? '905.png' : frame === 32 ? '902.png' : '901.png'), String(frame)], { encoding: 'utf8' });
+    path.join(work, 'game_assets', 'images'), path.join(root, 'decompiled', 'images', frame === 39 ? '917.png' : frame === 38 ? '915.png' : frame === 37 ? '913.png' : frame === 36 ? '911.png' : frame === 35 ? '909.png' : frame === 34 ? '907.png' : frame === 33 ? '905.png' : frame === 32 ? '902.png' : '901.png'), String(frame)], { encoding: 'utf8' });
 }
-for (const frame of [31, 32, 33]) {
+for (const frame of [31, 32, 33, 34, 35, 36, 37, 38, 39]) {
   const result = inject(frame);
   assert.equal(result.status, 0, result.stderr);
 }
 const patched = fs.readFileSync(xmlPath, 'utf8');
-assert.match(patched, /frameCount="33" hasEndTag="true" spriteId="316"/);
-for (const id of [901, 902, 905]) {
+assert.match(patched, /frameCount="39" hasEndTag="true" spriteId="316"/);
+for (const id of [901, 902, 905, 907, 909, 911, 913, 915, 917]) {
   assert.equal(patched.split(`characterID="${id}"`).length - 1, 1);
   assert.deepEqual(fs.readFileSync(path.join(work, 'game_assets/images', `${id}.png`)),
     fs.readFileSync(path.join(root, 'decompiled/images', `${id}.png`)));
 }
-for (const id of [903, 904, 906]) {
+for (const id of [903, 904, 906, 908, 910, 912, 914, 916, 918]) {
   assert.equal(patched.split(`shapeId="${id}"`).length - 1, 1);
   assert.equal(patched.split(`characterId="${id}"`).length - 1, 1);
 }
-for (const frame of [31, 32, 33]) assert.equal(inject(frame).status, 0);
+for (const frame of [31, 32, 33, 34, 35, 36, 37, 38, 39]) assert.equal(inject(frame).status, 0);
 assert.equal(fs.readFileSync(xmlPath, 'utf8'), patched, 'Reinjection must not duplicate or alter frames');
-assert.notEqual(inject(34).status, 0);
+assert.notEqual(inject(40).status, 0);
 
 // These three AS3 method bodies use the same syntax and integer operations as JavaScript.
 const chooser = fs.readFileSync(path.join(scripts, 'SPL_dist1_fla/ChoosePlayer2P_75.as'), 'utf8');
@@ -54,15 +54,15 @@ const methods = names.map(name => {
   return `function ${name}(param1) {${body[1]}\n}`;
 }).join('\n');
 const selector = vm.runInNewContext(`${constants}\n${methods}\n({${names.join(',')}})`);
-const order = [...Array.from({ length: 28 }, (_, i) => i + 1), 30, 31, 32, 33];
+const order = [...Array.from({ length: 28 }, (_, i) => i + 1), 30, 31, 32, 33, 34, 35, 36, 37, 38, 39];
 order.forEach((head, i) => {
   assert.equal(selector.nextHeadSkin(head), order[(i + 1) % order.length]);
   assert.equal(selector.prevHeadSkin(head), order[(i + order.length - 1) % order.length]);
   assert.equal(selector.normalizeHeadSkin(head), head);
 });
 assert.equal(selector.normalizeHeadSkin(29), 28);
-for (const head of [-1, 0, 34]) assert.equal(selector.normalizeHeadSkin(head), 1);
-assert.match(chooser, /headLimit = KANE_HEAD_FRAME;/);
+for (const head of [-1, 0, 40]) assert.equal(selector.normalizeHeadSkin(head), 1);
+assert.match(chooser, /headLimit = MESSI_HEAD_FRAME;/);
 for (const [handler, skin, direction] of [
   ['mouseRelease1', 'tpskin1', 'prevHeadSkin'], ['mouseRelease2', 'tpskin1', 'nextHeadSkin'],
   ['mouseRelease3', 'tpskin2', 'prevHeadSkin'], ['mouseRelease4', 'tpskin2', 'nextHeadSkin'],
@@ -85,7 +85,7 @@ const nameBody = main.match(/public function resolveHeadName\(param1:int\) : Str
 assert.ok(nameBody);
 const resolveName = vm.runInNewContext(`(function(param1) {${nameBody[1].replace('var _loc2_:int', 'var _loc2_')}\n})`,
   { teamList: Array.from({ length: 28 }, (_, i) => [`Team ${i + 1}`]), specialsHeadList: [] });
-for (const [head, name] of [[30, 'Bear'], [31, 'Ribery'], [32, 'Toni'], [33, 'Kane']]) {
+for (const [head, name] of [[30, 'Bear'], [31, 'Ribery'], [32, 'Toni'], [33, 'Kane'], [34, 'Haaland'], [35, 'Yamal'], [36, 'Mbappe'], [37, 'Salah'], [38, 'Ronaldo'], [39, 'Messi']]) {
   assert.equal(resolveName(head), name);
 }
 for (const [skin, expected] of [['tpskin1', 31], ['tpskin2', 32]]) {

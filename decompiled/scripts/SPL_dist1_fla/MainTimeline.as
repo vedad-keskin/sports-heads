@@ -1735,6 +1735,30 @@ package SPL_dist1_fla
          {
             return "Kane";
          }
+         if(param1 == 34)
+         {
+            return "Haaland";
+         }
+         if(param1 == 35)
+         {
+            return "Yamal";
+         }
+         if(param1 == 36)
+         {
+            return "Mbappe";
+         }
+         if(param1 == 37)
+         {
+            return "Salah";
+         }
+         if(param1 == 38)
+         {
+            return "Ronaldo";
+         }
+         if(param1 == 39)
+         {
+            return "Messi";
+         }
          var _loc2_:int = param1 - teamList.length - 1;
          if(_loc2_ >= 0 && _loc2_ < specialsHeadList.length)
          {

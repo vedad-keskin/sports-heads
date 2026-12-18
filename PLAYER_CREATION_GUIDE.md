@@ -104,11 +104,11 @@ If the user prefers the larger generated concept, revise the native sprite towar
 
 ## Adding the approved player to the next slot
 
-Current snapshot: Ribery is head frame 31, bitmap 901 and shape 903; Toni is frame 32, bitmap 902 and shape 904; Kane is frame 33, bitmap 905 and shape 906. All use sprite 316, Heads_46. Frame 30 is Bear; frame 29 is intentionally skipped by the picker.
+Current snapshot: Ribery is head frame 31, bitmap 901 and shape 903; Toni is frame 32, bitmap 902 and shape 904; Kane is frame 33, bitmap 905 and shape 906; Haaland is frame 34, bitmap 907 and shape 908; Yamal is frame 35, bitmap 909 and shape 910; Mbappe is frame 36, bitmap 911 and shape 912; Salah is frame 37, bitmap 913 and shape 914; Ronaldo is frame 38, bitmap 915 and shape 916; Messi is frame 39, bitmap 917 and shape 918. Salah uses the exact approved 16-color PNG from `output/salah-source-match-preview/salah-50x50.png`, copied to `decompiled/images/913.png`. Ronaldo uses the exact approved 11-color white-shirt PNG with the restored upper lip from `output/ronaldo-upper-lip-preview/ronaldo-50x50.png`, copied to `decompiled/images/915.png` and `docs/player-reference/ronaldo-golden.png`. Messi uses the exact approved 11-color pink-shirt PNG from `output/messi-photo-preview/messi-50x50.png`, copied without re-exporting to `decompiled/images/917.png`. All use sprite 316, Heads_46. Frame 30 is Bear; frame 29 is intentionally skipped by the picker.
 
-The next additional head is currently **frame 34**. Recheck the live sprite and picker before using that number. Select fresh, unused SWF character IDs for the new bitmap and shape by inspecting the exported definitions; bitmap IDs, shape IDs and frame numbers are different things and share no automatic allocation rule.
+The next additional head is currently **frame 40**. Recheck the live sprite and picker before using that number. Select fresh, unused SWF character IDs for the new bitmap and shape by inspecting the exported definitions; bitmap IDs, shape IDs and frame numbers are different things and share no automatic allocation rule.
 
-The current injector explicitly supports only frames 31, 32 and 33. Frame 34 is not implemented merely by passing 34 on its command line. Extend the existing paths when the next player is approved; do not build a speculative character system in advance.
+The current injector explicitly supports only frames 31, 32, 33, 34, 35, 36, 37, 38 and 39. Frame 40 is not implemented merely by passing 40 on its command line. Extend the existing paths when the next player is approved; do not build a speculative character system in advance.
 
 After I approve the native preview and ask to implement:
 
