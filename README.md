@@ -45,13 +45,24 @@ sports-heads/
 ├── original/          # Untouched SWF from the archive (download once)
 ├── build/             # Patched SWFs (rebuild with scripts/build-60fps.bat)
 ├── decompiled/        # FFDec export: scripts, sprites, sounds, images, …
+├── docs/              # Approved player references and repository notes
+├── output/            # Local generated artwork and review drafts (ignored)
+├── custom/            # Local SWF experiments (ignored)
 ├── patches/           # Documented patch notes
 ├── play/              # Dev launch scripts and browser player
 ├── release/           # Portable ZIP build scripts
-├── tools/             # FFDec, Ruffle (local, not committed as binaries)
+├── tools/             # Bundled FFDec; Ruffle downloaded locally
 ├── scripts/           # Build and export helpers
 └── logo.png           # Game logo
 ```
+
+Keep approved player PNGs in `decompiled/images/` and style references in
+`docs/player-reference/` under version control. Generated previews and reference-pack
+ZIPs belong in `output/`. Build results, experiments, original downloads and Ruffle
+binaries stay local; `.gitignore` excludes them without deleting them.
+
+Run `node scripts/check-repository-hygiene.js` to check these boundaries. See the
+[cleanup assessment](docs/REPOSITORY_CLEANUP.md) for remaining maintenance issues.
 
 ## Patches included in the remaster
 
@@ -60,9 +71,13 @@ sports-heads/
 | [001](patches/001-pu-timer-fixes.md) | Power-up timer bugs |
 | [002](patches/002-60fps-timing.md) | 60 FPS timing, physics, movement scaling |
 | [003](patches/003-right-goal-2p-defaults.md) | Right goal + 2P defaults |
-| Custom heads | Ribery (31) and Luca Toni (32), selectable for both players in 2P mode |
+| Custom heads | Ribery (31) and Toni (32), selectable for both players in 2P mode |
 
-Custom head assets: `decompiled/images/901.png` (Ribery) and `902.png` (Luca Toni), both 50×50 PNGs. Rebuild after changing either image. Run `node scripts/check-custom-heads.js` to check injection and selection wraparound.
+Custom head assets: `decompiled/images/901.png` (Ribery) and `902.png` (Toni), both 50×50 PNGs. Rebuild after changing either image. Run `node scripts/check-custom-heads.js` to check injection and selection wraparound.
+
+Two-player games default to Ribery on the left and Toni on the right; the selection arrows can still change either character.
+
+For future players, use [the player creation brief](PLAYER_CREATION_GUIDE.md) and its approved reference sprites in docs/player-reference.
 
 ## Decompile / re-export
 
@@ -73,6 +88,8 @@ scripts\decompile.bat
 ```
 
 Exports into `decompiled/` using [JPEXS FFDec](https://github.com/jindrapetrik/jpexs-decompiler).
+Both export scripts write into the patched source directory; save your changes
+before running them, since re-exporting the original can overwrite patched scripts.
 
 ## Game tech stack (from decompilation)
 

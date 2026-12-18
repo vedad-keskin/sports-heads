@@ -5,28 +5,27 @@ original/*.swf
 *.sqlite
 
 # --- Build outputs (rebuild with scripts/build-60fps.bat) ---
-build/*.swf
-build/*.xml
-build/_*/
-build/_work*
-build/_60fps_work.swf
-build/verify-*/
-build/*_check/
+/build/*
 
 # Keep the build folder in git
 !build/.gitkeep
 
+# --- Generated artwork, review drafts and reference-pack ZIPs (local only) ---
+/output/
+
 # --- Custom head / SWF experiments (local only) ---
 custom/
 
-# --- Tool installers (extracted folders are kept locally) ---
-tools/*.zip
-tools/*.msi
+# --- Tool installers and unused duplicate launcher ---
+/tools/**/*.zip
+/tools/**/*.msi
+/tools/ffdec.jar
 
 # --- Release build output ---
 release/staging/
 release/dist/
 release/ruffle-download/
+/release/ruffle-version.json
 
 # --- Ruffle binary (download locally or via release script) ---
 tools/ruffle/ruffle.exe
@@ -39,6 +38,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 Desktop.ini
+desktop.ini
 ehthumbs.db
 
 # --- Editor / IDE ---

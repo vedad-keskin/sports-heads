@@ -4,7 +4,7 @@
  *
  * Usage:
  *   node inject-custom-head.js <work.xml> <assets/images dir> [pngPath] [frameNum]
- *   Inject frame 31 (Ribery) before frame 32 (Luca Toni).
+ *   Inject frame 31 (Ribery) before frame 32 (Toni).
  */
 const fs = require("fs");
 const path = require("path");

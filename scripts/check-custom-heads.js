@@ -57,4 +57,16 @@ order.forEach((head, i) => {
 });
 assert.equal(selector.normalizeHeadSkin(29), 28);
 for (const head of [-1, 0, 33]) assert.equal(selector.normalizeHeadSkin(head), 1);
-console.log('Custom-head injection, reinjection, invalid frame, and complete selector cycles passed.');
+const main = fs.readFileSync(path.join(root, 'decompiled/scripts/SPL_dist1_fla/MainTimeline.as'), 'utf8');
+for (const [skin, expected] of [['tpskin1', 31], ['tpskin2', 32]]) {
+  const defaults = [...main.matchAll(new RegExp(`\\b${skin} = (\\d+);`, 'g'))];
+  assert.equal(defaults.length, 2, 'Check startup and two-player menu defaults');
+  for (const assignment of defaults) assert.equal(Number(assignment[1]), expected);
+}
+const menuBody = main.match(/public function TpbtnClicked\(\) : \*\s*\{([\s\S]*?)\n      \}/);
+assert.ok(menuBody);
+const menu = { choosePlayer: { Update() {} } };
+vm.runInNewContext(menuBody[1], menu);
+assert.equal(menu.tpskin1, 31, 'Left player should default to Ribery');
+assert.equal(menu.tpskin2, 32, 'Right player should default to Toni');
+console.log('Custom-head injection, selector cycles, startup defaults and 2P menu defaults passed.');

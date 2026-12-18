@@ -733,8 +733,8 @@ package SPL_dist1_fla
          choosePlayer.x = 200;
          choosePlayer.y = 170;
          tpPitch = 8;
-         tpskin1 = 4;
-         tpskin2 = 2;
+         tpskin1 = 31;
+         tpskin2 = 32;
          tpGameType = 1;
          choosePlayer.Update();
       }
@@ -1729,7 +1729,7 @@ package SPL_dist1_fla
          }
          if(param1 == 32)
          {
-            return "Luca Toni";
+            return "Toni";
          }
          var _loc2_:int = param1 - teamList.length - 1;
          if(_loc2_ >= 0 && _loc2_ < specialsHeadList.length)
@@ -2711,8 +2711,8 @@ package SPL_dist1_fla
          oppScoreArray = new Array(0,0,0,0,0,0,0,0,0,0);
          oppNameArray = new Array("Wine Runey","Rude Gullsnest","Cristiano Rollover","Zizu Top","Michel La-Tiny","Ronald O","Roberto Badgero","Eric Canteena","Mary Donna","Peely");
          placeToGoFromInst = "menu";
-         tpskin1 = 1;
-         tpskin2 = 1;
+         tpskin1 = 31;
+         tpskin2 = 32;
          loopChannel = new SoundChannel();
          loopSound = new LoopSound();
          loopChannel = loopSound.play(0,999);
